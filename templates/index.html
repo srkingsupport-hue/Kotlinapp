@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06080e">
+<title>ELITE X · GUILD GLORY</title>
+<style>
+:root{
+  --bg:#06080e;
+  --surface:#0c111c;
+  --surface-2:#111827;
+  --surface-3:#162034;
+  --border:#1d283d;
+  --border-hi:#33486b;
+  --text:#f3f6ff;
+  --muted:#8d9db9;
+  --subtle:#5c6d8a;
+  --gold:#f3c65f;
+  --gold-bright:#ffe091;
+  --gold-dim:rgba(243,198,95,.13);
+  --gold-border:rgba(243,198,95,.38);
+  --emerald:#1de9a8;
+  --emerald-dim:rgba(29,233,168,.12);
+  --emerald-border:rgba(29,233,168,.36);
+  --cyan:#5cd6ff;
+  --warn:#f5b951;
+  --warn-dim:rgba(245,185,81,.13);
+  --danger:#ff6473;
+  --danger-dim:rgba(255,100,115,.13);
+  --danger-border:rgba(255,100,115,.36);
+  --r-lg:16px;
+  --r-md:12px;
+  --r-sm:9px;
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{
+  background-image:
+    radial-gradient(740px 360px at 92% -6%,rgba(243,198,95,.11),transparent 62%),
+    radial-gradient(640px 360px at 6% -10%,rgba(29,233,168,.09),transparent 60%);
+  background-repeat:no-repeat;
+  min-height:100vh;
+}
+::selection{background:rgba(243,198,95,.28);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.shell{display:grid;grid-template-columns:242px minmax(0,1fr);min-height:100vh}
+
+/* Sidebar */
+.side{
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  padding:22px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  position:sticky;
+  top:0;
+  height:100vh;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;
+  padding:6px 6px 22px;border-bottom:1px solid var(--border);margin-bottom:14px;
+}
+.brand-mark{
+  position:relative;overflow:hidden;
+  width:42px;height:42px;border-radius:12px;flex-shrink:0;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#ffe08a,#c48822);
+  color:#110d05;font-weight:900;font-size:15px;letter-spacing:.6px;
+  box-shadow:0 6px 20px rgba(243,198,95,.25);
+  transition:transform .25s var(--spring);
+}
+.brand-mark::after{
+  content:"";position:absolute;inset:-40% -60%;
+  background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);
+  transform:translateX(-120%);
+  animation:sheen 4.8s var(--ease) infinite;
+}
+.brand:hover .brand-mark{transform:scale(1.06) rotate(-2deg)}
+@keyframes sheen{
+  0%,72%{transform:translateX(-120%)}
+  100%{transform:translateX(120%)}
+}
+
+.brand-name{font-weight:900;letter-spacing:2px;font-size:15.5px;line-height:1.15;color:var(--text)}
+.brand-sub{font-size:10px;letter-spacing:1.5px;color:var(--gold);font-weight:800;margin-top:2px}
+
+.nav-item{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;gap:10px;
+  padding:11px 12px;border-radius:10px;
+  color:var(--muted);font-weight:650;font-size:13px;
+  text-decoration:none;border:1px solid transparent;
+  transition:background-color .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease),transform .18s var(--spring);
+}
+.nav-item:hover{background:var(--surface-2);color:var(--text);transform:translateX(3px)}
+.nav-item.active{background:var(--surface-2);border-color:var(--gold-border);color:var(--text)}
+.nav-item.active::before{
+  content:"";position:absolute;left:0;top:22%;bottom:22%;width:3px;border-radius:99px;background:var(--gold);
+}
+.nav-ico{width:18px;text-align:center;color:var(--gold);font-size:13px}
+
+.side-foot{
+  margin-top:auto;padding:13px;border-radius:var(--r-md);
+  background:linear-gradient(160deg,var(--surface-2),var(--bg));
+  border:1px solid var(--border);font-size:11px;color:var(--muted);
+}
+.side-foot b{color:var(--gold);display:block;margin-bottom:3px;font-size:12px;letter-spacing:.4px}
+
+/* Main */
+.main{
+  width:100%;max-width:1460px;margin:0 auto;
+  padding:24px clamp(14px,2.8vw,36px) 52px;min-width:0;
+}
+
+/* Header */
+.top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;
+  margin-bottom:20px;flex-wrap:wrap;
+  animation:fadeSlide .38s var(--ease) both;
+}
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  color:var(--gold);font-weight:800;letter-spacing:1.9px;font-size:10.5px;text-transform:uppercase;
+}
+.eyebrow::before{
+  content:"";width:7px;height:7px;border-radius:99px;background:var(--gold);
+  box-shadow:0 0 10px rgba(243,198,95,.7);
+}
+.top h1{
+  margin:6px 0 4px;font-size:clamp(24px,3vw,33px);font-weight:900;letter-spacing:-.45px;line-height:1.1;
+  background:linear-gradient(90deg,#ffffff 0%,#ffe5a0 65%,#f3c65f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{margin:0;color:var(--muted);font-size:13px}
+
+.status-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 13px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);
+  font-size:11.5px;font-weight:750;color:var(--text);
+  font-variant-numeric:tabular-nums;
+  transition:border-color .2s var(--ease),background-color .2s var(--ease),transform .18s var(--spring);
+}
+.pill:hover{transform:translateY(-1px)}
+.pill.ist{border-color:var(--gold-border);background:var(--gold-dim);color:var(--gold-bright);font-family:var(--font-mono);font-size:11.5px}
+.pill.ok{border-color:var(--emerald-border);background:var(--emerald-dim);color:var(--emerald)}
+.pill.off{border-color:var(--danger-border);background:var(--danger-dim);color:var(--danger)}
+.pill a{color:inherit;text-decoration:none;opacity:.88;border-bottom:1px dashed currentColor}
+.pill a:hover{opacity:1}
+
+.dot{width:8px;height:8px;border-radius:999px;background:currentColor;flex-shrink:0;position:relative}
+.pill.ok .dot::after,.guild-status.running .sdot::after{
+  content:"";position:absolute;inset:-4px;border-radius:999px;
+  border:2px solid currentColor;opacity:0;
+  animation:ping 1.8s var(--ease) infinite;
+}
+@keyframes ping{
+  0%{transform:scale(.6);opacity:.8}
+  100%{transform:scale(1.85);opacity:0}
+}
+
+/* KPI Strip */
+.kpis{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px;
+}
+.kpi{
+  position:relative;overflow:hidden;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);
+  padding:15px 17px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  animation:cardPop .42s var(--ease) both;
+  transition:border-color .2s var(--ease),transform .22s var(--spring);
+}
+.kpi:nth-child(1){animation-delay:.04s}
+.kpi:nth-child(2){animation-delay:.09s}
+.kpi:nth-child(3){animation-delay:.14s}
+.kpi:hover{border-color:var(--border-hi);transform:translateY(-2px)}
+.kpi::before{
+  content:"";position:absolute;left:0;top:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:.45;
+}
+.kpi-label{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.kpi-val{
+  font-size:24px;font-weight:900;margin-top:3px;font-variant-numeric:tabular-nums;line-height:1.1;
+  display:inline-block;
+}
+.kpi-val.gold{color:var(--gold)}
+.kpi-val.emerald{color:var(--emerald)}
+.kpi-val.pop{animation:numPop .34s var(--spring)}
+@keyframes numPop{
+  0%{transform:scale(1)}
+  45%{transform:scale(1.18)}
+  100%{transform:scale(1)}
+}
+.kpi-badge{
+  padding:5px 9px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);
+  font-size:10.5px;font-weight:800;color:var(--muted);font-family:var(--font-mono);letter-spacing:.6px;
+}
+
+/* Main Grid */
+.grid{
+  display:grid;grid-template-columns:minmax(310px,.88fr) minmax(0,1.22fr);gap:16px;align-items:start;
+}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:20px;min-width:0;
+  animation:cardPop .46s var(--ease) both;
+  transition:border-color .22s var(--ease);
+}
+.card:nth-child(1){animation-delay:.12s}
+.card:nth-child(2){animation-delay:.18s}
+.card:nth-child(3){animation-delay:.24s}
+.card:hover{border-color:#273752}
+@keyframes cardPop{
+  from{opacity:0;transform:translateY(14px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);
+}
+.head h2{margin:0;font-size:15px;font-weight:850;letter-spacing:.2px}
+.tag{
+  font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  color:var(--muted);background:var(--surface-2);border:1px solid var(--border);
+  padding:4px 9px;border-radius:7px;font-variant-numeric:tabular-nums;
+}
+.tag.live{color:var(--emerald);border-color:var(--emerald-border);background:var(--emerald-dim)}
+.tag.off{color:var(--danger);border-color:var(--danger-border);background:var(--danger-dim)}
+
+/* Form */
+.field{margin:15px 0}
+.field:first-of-type{margin-top:0}
+.field>label{display:block;font-size:12px;font-weight:750;color:#dce5f7;margin-bottom:8px;letter-spacing:.2px}
+
+.choice{position:relative;margin:8px 0}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice label{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 14px;border-radius:var(--r-md);
+  border:1px solid var(--border);background:var(--surface-2);cursor:pointer;
+  transition:border-color .18s var(--ease),background-color .18s var(--ease),transform .18s var(--spring);
+}
+.choice label:hover{border-color:var(--border-hi);background:var(--surface-3);transform:translateY(-1px)}
+.choice label:active{transform:scale(.982)}
+.choice b{display:block;font-size:13.5px;font-weight:800;color:var(--text)}
+.choice small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.radio-ring{
+  width:20px;height:20px;border-radius:999px;flex-shrink:0;
+  border:2px solid var(--border-hi);display:grid;place-items:center;
+  transition:border-color .18s var(--ease),transform .22s var(--spring);
+}
+.radio-ring::after{
+  content:"";width:9px;height:9px;border-radius:999px;background:var(--gold);
+  transform:scale(0);transition:transform .24s var(--spring);
+}
+.choice input:checked+label{
+  border-color:var(--gold-border);
+  background:linear-gradient(135deg,rgba(243,198,95,.14),rgba(17,24,39,.98));
+  box-shadow:0 4px 18px rgba(243,198,95,.1);
+}
+.choice input:checked+label .radio-ring{border-color:var(--gold);transform:scale(1.06)}
+.choice input:checked+label .radio-ring::after{transform:scale(1)}
+.choice input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+select,input[type=text],textarea{
+  width:100%;padding:11px 12px;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface-2);
+  color:var(--text);font:inherit;font-size:13.5px;
+  transition:border-color .18s var(--ease),background-color .18s var(--ease),transform .15s var(--ease);
+}
+textarea{resize:vertical;min-height:66px;font-family:var(--font-mono);font-size:12px;line-height:1.5}
+select:hover,input[type=text]:hover,textarea:hover{border-color:var(--border-hi)}
+select:focus,input[type=text]:focus,textarea:focus{border-color:var(--gold);background:var(--bg);outline:none}
+input::placeholder,textarea::placeholder{color:var(--subtle)}
+.label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.label-row label{margin:0;font-size:12px;font-weight:750;color:#dce5f7;letter-spacing:.2px}
+.char-cnt{font:700 11px/1 var(--font-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.char-cnt.warn{color:var(--gold)}
+.char-cnt.over{color:var(--danger)}
+.hint{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.45}
+.hint b{color:var(--gold)}
+
+/* Buttons + Click Ripple */
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid transparent;border-radius:10px;
+  padding:11px 16px;font:inherit;font-weight:800;font-size:13px;
+  cursor:pointer;user-select:none;
+  transition:transform .16s var(--spring),opacity .16s var(--ease),background-color .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease);
+}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:scale(.965)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+.ripple{
+  position:absolute;border-radius:999px;pointer-events:none;
+  background:rgba(255,255,255,.32);
+  transform:scale(0);opacity:.7;
+  animation:rip .48s var(--ease) forwards;
+}
+@keyframes rip{
+  to{transform:scale(3.4);opacity:0}
+}
+
+.btn-primary{
+  width:100%;
+  background:linear-gradient(135deg,#f8d679,#c88d24);
+  color:#110d05;
+  box-shadow:0 8px 24px rgba(243,198,95,.22);
+}
+.btn-primary::after{
+  content:"";position:absolute;inset:-40% -50%;pointer-events:none;
+  background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.45) 50%,transparent 62%);
+  transform:translateX(-120%);
+  transition:transform .6s var(--ease);
+}
+.btn-primary:hover:not(:disabled)::after{transform:translateX(120%)}
+.btn-primary:hover:not(:disabled){box-shadow:0 10px 28px rgba(243,198,95,.32)}
+
+.btn-ghost{
+  background:var(--surface-2);border-color:var(--border);color:var(--muted);
+  padding:6px 10px;font-size:11px;font-weight:750;border-radius:8px;
+}
+.btn-ghost:hover:not(:disabled){color:var(--text);border-color:var(--border-hi);background:var(--surface-3)}
+.btn-ghost.on{color:var(--emerald);border-color:var(--emerald-border);background:var(--emerald-dim)}
+
+.btn-danger{
+  background:var(--danger-dim);border-color:var(--danger-border);color:var(--danger);
+  padding:8px 13px;font-size:11.5px;border-radius:9px;
+}
+.btn-danger:hover:not(:disabled){background:rgba(255,100,115,.22)}
+
+.spin{
+  width:14px;height:14px;border-radius:999px;
+  border:2px solid rgba(17,13,5,.28);border-top-color:#110d05;
+  animation:rot .65s linear infinite;display:inline-block;
+}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+.message{font-size:12px;font-weight:700;margin-top:11px;min-height:18px;color:var(--emerald)}
+.message.err{color:var(--danger)}
+
+.notice{
+  margin-top:14px;padding:11px 12px;border-radius:10px;
+  border:1px solid var(--gold-border);background:var(--gold-dim);
+  color:#f5db9c;font-size:11.5px;line-height:1.5;
+}
+
+/* Terminal */
+.terminal{
+  position:relative;
+  border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:#05080e;
+}
+.termhead,.termfoot{
+  padding:9px 12px;background:var(--surface-2);
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  color:var(--muted);font-size:11px;font-family:var(--font-mono);
+}
+.termhead{border-bottom:1px solid var(--border)}
+.termfoot{border-top:1px solid var(--border);font-variant-numeric:tabular-nums}
+.term-dots{display:inline-flex;align-items:center;gap:6px;font-weight:750;color:var(--text)}
+.term-dots i{display:inline-block;width:8px;height:8px;border-radius:99px}
+.term-actions{display:flex;align-items:center;gap:6px}
+
+.logs-wrap{position:relative}
+.logs{
+  height:515px;overflow-y:auto;overscroll-behavior:contain;
+  padding:12px;font:11.5px/1.64 var(--font-mono);overflow-wrap:anywhere;contain:content;
+}
+.logs::-webkit-scrollbar{width:7px}
+.logs::-webkit-scrollbar-track{background:#05080e}
+.logs::-webkit-scrollbar-thumb{background:#21304a;border-radius:99px}
+
+.line{
+  padding:3px 0;border-bottom:1px solid rgba(29,40,61,.48);
+  display:flex;gap:8px;align-items:baseline;
+}
+.line.fresh{animation:logIn .2s var(--ease) both}
+@keyframes logIn{
+  from{opacity:0;transform:translateY(4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.time{color:var(--gold);opacity:.82;flex-shrink:0;font-variant-numeric:tabular-nums;font-size:10.8px}
+.txt{min-width:0}
+.ok .txt{color:var(--emerald)}
+.err .txt{color:var(--danger)}
+.warn .txt{color:var(--warn)}
+.info .txt{color:#9fdbf7}
+
+.jump-btn{
+  position:absolute;right:14px;bottom:14px;z-index:5;
+  padding:7px 12px;border-radius:999px;border:1px solid var(--gold-border);
+  background:#11192b;color:var(--gold-bright);
+  font:700 11px/1 var(--font-sans);cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,.55);
+  opacity:0;transform:translateY(10px) scale(.92);pointer-events:none;
+  transition:opacity .18s var(--ease),transform .22s var(--spring);
+}
+.jump-btn.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.jump-btn:active{transform:scale(.95)}
+
+.blink{
+  display:inline-block;width:7px;height:7px;border-radius:99px;background:var(--emerald);
+  margin-right:6px;vertical-align:middle;
+  animation:blinkDot 1.3s ease-in-out infinite;
+}
+@keyframes blinkDot{0%,100%{opacity:1}50%{opacity:.28}}
+
+/* Active Guilds */
+.guilds-card{grid-column:1/-1}
+.guild-list{display:grid;gap:10px}
+.guild-row{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:15px 16px;border-radius:var(--r-md);
+  background:var(--surface-2);border:1px solid var(--border);
+  transition:border-color .18s var(--ease),transform .2s var(--spring);
+}
+.guild-row:hover{border-color:var(--border-hi);transform:translateY(-1px)}
+.guild-info{flex:1;min-width:0}
+.guild-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.guild-name{font-weight:850;color:var(--text);font-size:14.5px}
+.guild-status{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.7px;
+}
+.sdot{width:6px;height:6px;border-radius:999px;background:currentColor;position:relative;display:inline-block}
+.guild-status.running{background:var(--emerald-dim);color:var(--emerald);border:1px solid var(--emerald-border)}
+.guild-status.preparing{background:var(--warn-dim);color:var(--warn);border:1px solid rgba(245,185,81,.36)}
+.guild-status.stopped,.guild-status.error{background:var(--danger-dim);color:var(--danger);border:1px solid var(--danger-border)}
+.guild-meta{color:var(--muted);font-size:12px;margin-top:6px;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.gbar{
+  margin-top:8px;height:4px;border-radius:99px;background:#1a2438;overflow:hidden;max-width:260px;
+}
+.gbar-fill{
+  height:100%;width:100%;border-radius:99px;transform-origin:left center;
+  background:linear-gradient(90deg,var(--emerald),var(--gold));
+  transition:transform .38s var(--ease);
+}
+.guild-empty{
+  color:var(--muted);font-size:12.5px;padding:24px 14px;text-align:center;
+  border:1px dashed var(--border);border-radius:var(--r-md);background:rgba(12,17,28,.55);
+}
+.guild-actions{display:flex;gap:8px;flex-shrink:0}
+
+/* Toast */
+.toast{
+  position:fixed;right:18px;bottom:18px;z-index:60;overflow:hidden;
+  padding:11px 16px;border-radius:11px;
+  background:var(--surface-3);border:1px solid var(--gold-border);
+  color:var(--text);font-size:12.5px;font-weight:750;
+  box-shadow:0 14px 34px rgba(0,0,0,.55);
+  opacity:0;transform:translateY(14px) scale(.94);pointer-events:none;
+  transition:opacity .2s var(--ease),transform .26s var(--spring);
+}
+.toast.show{opacity:1;transform:translateY(0) scale(1)}
+
+/* Responsive */
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .grid{grid-template-columns:1fr}
+  .logs{height:380px}
+}
+@media(max-width:600px){
+  .main{padding:18px 13px 40px}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .kpi{padding:11px;flex-direction:column;align-items:flex-start}
+  .kpi-val{font-size:20px}
+  .kpi-badge{display:none}
+  .row-2{grid-template-columns:1fr}
+  .card{padding:16px}
+  .guild-row{flex-direction:column;align-items:stretch}
+  .guild-actions{width:100%}
+  .guild-actions button{flex:1}
+  .gbar{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark">EX</div>
+      <div>
+        <div class="brand-name">ELITE X</div>
+        <div class="brand-sub">GUILD GLORY</div>
+      </div>
+    </div>
+    <a class="nav-item active" href="#setup"><span class="nav-ico">◈</span>Launch Setup</a>
+    <a class="nav-item" href="#terminal"><span class="nav-ico">▣</span>Live Terminal</a>
+    <a class="nav-item" href="#guilds"><span class="nav-ico">⬡</span>Active Guilds</a>
+    <div class="side-foot">
+      <b>ELITE X Engine · IST</b>
+      Multi-guild BR Rank Glory runner with real-time India time telemetry.
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div>
+        <div class="eyebrow">ELITE X / GUILD GLORY CONTROL</div>
+        <h1>Web Terminal</h1>
+        <p class="sub">Launch squads, track live Python stdout in India time (IST), and control active guilds effortlessly.</p>
+      </div>
+      <div class="status-bar">
+        <div class="pill ist" id="ist_clock">IST · --:--:-- --</div>
+        <div class="pill" id="conn_pill"><span class="dot"></span><span id="conn">Connecting</span> · <a href="/health" target="_blank" rel="noopener">Health</a></div>
+      </div>
+    </header>
+
+    <section class="kpis" aria-label="Live summary">
+      <div class="kpi">
+        <div>
+          <div class="kpi-label">Active Guilds</div>
+          <div class="kpi-val gold" id="kpi_guilds">0</div>
+        </div>
+        <span class="kpi-badge">MULTI</span>
+      </div>
+      <div class="kpi">
+        <div>
+          <div class="kpi-label">Live Bots</div>
+          <div class="kpi-val emerald" id="kpi_bots">0</div>
+        </div>
+        <span class="kpi-badge">SQUAD</span>
+      </div>
+      <div class="kpi">
+        <div>
+          <div class="kpi-label">Log Stream</div>
+          <div class="kpi-val" id="kpi_lines">0</div>
+        </div>
+        <span class="kpi-badge">IST</span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card" id="setup">
+        <div class="head">
+          <h2>Launch Configuration</h2>
+          <span class="tag">STEP 01</span>
+        </div>
+        <form id="form" novalidate>
+          <div class="field">
+            <label>Launch Mode</label>
+            <div class="choice">
+              <input type="radio" name="launch_mode" id="m1" value="1" checked>
+              <label for="m1" data-ripple>
+                <div><b>Create 4 verified accounts</b><small>One full BR squad with auto bio &amp; Homer</small></div>
+                <span class="radio-ring" aria-hidden="true"></span>
+              </label>
+            </div>
+            <div class="choice">
+              <input type="radio" name="launch_mode" id="m2" value="2">
+              <label for="m2" data-ripple>
+                <div><b>Create 8 verified accounts</b><small>Two parallel BR squads</small></div>
+                <span class="radio-ring" aria-hidden="true"></span>
+              </label>
+            </div>
+            <div class="choice">
+              <input type="radio" name="launch_mode" id="m3" value="3">
+              <label for="m3" data-ripple>
+                <div><b>Load existing accounts.json</b><small>Reuse locally saved verified accounts</small></div>
+                <span class="radio-ring" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field" style="margin:0">
+              <label for="region">Server Region</label>
+              <select id="region">
+                <option value="IND" selected>India · IND</option>
+                <option value="BD">Bangladesh · BD</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0">
+              <label for="guild_name">Guild Name (optional)</label>
+              <input id="guild_name" type="text" placeholder="ELITE X" maxlength="40" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="row-2" style="margin-top:15px">
+            <div class="field" style="margin:0">
+              <label for="guild">Guild ID <span style="color:var(--danger)">*</span></label>
+              <input id="guild" type="text" inputmode="numeric" placeholder="Enter numeric Guild ID" autocomplete="off" required>
+              <div class="hint">Required · digits only.</div>
+            </div>
+            <div class="field" style="margin:0">
+              <label for="name_prefix">Custom Name Prefix (optional)</label>
+              <input id="name_prefix" type="text" placeholder="EliteX" maxlength="8" autocomplete="off">
+              <div class="hint">Blank = default <b>EliteX</b>.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="custom_bio">Custom Auto Bio (optional)</label>
+              <span class="char-cnt" id="bio_cnt">0 / 50</span>
+            </div>
+            <textarea id="custom_bio" rows="2" maxlength="50" placeholder="[B][ADFF2F]GU1LD GL0RY&#10;[FFD700]FREE TG @ELITEXGG"></textarea>
+            <div class="hint">Leave blank for default <b>ELITE X</b> bio. Max 50 chars (Free Fire limit).</div>
+          </div>
+
+          <button class="btn btn-primary" type="submit" id="submit" data-ripple>Start Workflow ↗</button>
+          <div class="message" id="msg" role="status" aria-live="polite"></div>
+        </form>
+        <div class="notice">Multiple submissions are supported — each run adds bots to the chosen or new guild while existing bots stay live until you click <b>Stop</b>.</div>
+      </section>
+
+      <section class="card" id="terminal">
+        <div class="head">
+          <h2>Live Terminal Output</h2>
+          <span class="tag" id="state">WAITING</span>
+        </div>
+        <div class="terminal">
+          <div class="termhead">
+            <span class="term-dots">
+              <i style="background:#ff6473"></i>
+              <i style="background:#f3c65f"></i>
+              <i style="background:#1de9a8"></i>
+              <span style="margin-left:4px">PYTHON STDOUT · IST</span>
+            </span>
+            <div class="term-actions">
+              <button class="btn btn-ghost on" type="button" id="autoscroll" data-ripple>Auto-scroll: ON</button>
+              <button class="btn btn-ghost" type="button" id="copy_logs" data-ripple>Copy</button>
+              <button class="btn btn-ghost" type="button" id="clear" data-ripple>Clear</button>
+            </div>
+          </div>
+          <div class="logs-wrap">
+            <div class="logs" id="logs"><span style="color:#5c6d8a">Waiting for Python output…</span></div>
+            <button type="button" class="jump-btn" id="jump_live">↓ Jump to live</button>
+          </div>
+          <div class="termfoot">
+            <span id="count">0 lines</span>
+            <span><i class="blink"></i>ELITE X · LIVE IST STREAM</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card guilds-card" id="guilds">
+        <div class="head">
+          <h2>Active Guilds</h2>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="tag" id="guild_count">0 guilds</span>
+            <button class="btn btn-danger" type="button" id="stop_all" data-ripple>■ Stop All</button>
+          </div>
+        </div>
+        <div id="guilds_list" class="guild-list">
+          <div class="guild-empty">No active guilds yet — submit Launch Configuration above to start.</div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const MAX_DOM_LINES = 1000;
+let cursor = 0, totalLines = 0, submitted = false, autoScroll = true, isProgrammaticScroll = false, toastTimer = null;
+const prevKpi = { g: -1, b: -1, l: -1 };
+
+/* Live India (IST) Clock */
+const istFmt = new Intl.DateTimeFormat('en-IN', {
+  timeZone: 'Asia/Kolkata',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: true
+});
+function tickIST(){
+  $('ist_clock').textContent = 'IST · ' + istFmt.format(new Date()).toUpperCase();
+}
+tickIST();
+setInterval(tickIST, 1000);
+
+/* Lightweight GPU-only Click Ripple */
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('[data-ripple], .btn');
+  if(!el || el.disabled) return;
+  const r = el.getBoundingClientRect();
+  const size = Math.max(r.width, r.height) * 0.65;
+  const sp = document.createElement('span');
+  sp.className = 'ripple';
+  sp.style.width = sp.style.height = size + 'px';
+  sp.style.left = (e.clientX - r.left - size / 2) + 'px';
+  sp.style.top = (e.clientY - r.top - size / 2) + 'px';
+  el.appendChild(sp);
+  sp.addEventListener('animationend', () => sp.remove(), {once:true});
+}, {passive:true});
+
+/* Sidebar active highlight */
+document.querySelectorAll('.nav-item').forEach(a => {
+  a.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+
+function showToast(text){
+  const t = $('toast');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function setMsg(text, isErr){
+  const el = $('msg');
+  el.textContent = text;
+  el.className = 'message' + (isErr ? ' err' : '');
+}
+
+function setKpi(id, key, val){
+  const el = $(id);
+  if(prevKpi[key] !== val){
+    el.textContent = String(val);
+    if(prevKpi[key] !== -1){
+      el.classList.remove('pop');
+      void el.offsetWidth;
+      el.classList.add('pop');
+    }
+    prevKpi[key] = val;
+  }
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+}
+
+function cls(s){
+  s = s.toLowerCase();
+  if(/error|failed|exception|traceback|✖/.test(s)) return 'err';
+  if(/warn|retry|rate.limit/.test(s)) return 'warn';
+  if(/success|created|loaded|complete|online|✓|✔|bio:ok/.test(s)) return 'ok';
+  return 'info';
+}
+
+/* Rock-solid Auto-Scroll Engine */
+function syncAutoScrollUI(){
+  const b = $('autoscroll');
+  b.textContent = 'Auto-scroll: ' + (autoScroll ? 'ON' : 'OFF');
+  b.classList.toggle('on', autoScroll);
+  if(autoScroll) $('jump_live').classList.remove('show');
+}
+
+function scrollToBottom(){
+  const box = $('logs');
+  isProgrammaticScroll = true;
+  requestAnimationFrame(() => {
+    box.scrollTop = box.scrollHeight;
+    requestAnimationFrame(() => { isProgrammaticScroll = false; });
+  });
+}
+
+$('autoscroll').onclick = () => {
+  autoScroll = !autoScroll;
+  syncAutoScrollUI();
+  if(autoScroll) scrollToBottom();
+};
+
+$('jump_live').onclick = () => {
+  autoScroll = true;
+  syncAutoScrollUI();
+  scrollToBottom();
+};
+
+$('logs').addEventListener('scroll', () => {
+  if(isProgrammaticScroll) return;
+  const box = $('logs');
+  const distFromBottom = box.scrollHeight - box.scrollTop - box.clientHeight;
+  if(distFromBottom > 60 && autoScroll){
+    autoScroll = false;
+    syncAutoScrollUI();
+    $('jump_live').classList.add('show');
+  }else if(distFromBottom <= 24 && !autoScroll){
+    autoScroll = true;
+    syncAutoScrollUI();
+  }
+}, {passive:true});
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const guild = $('guild').value.trim();
+  if(!guild || guild === '0' || !/^\d+$/.test(guild)){
+    setMsg('Guild ID is required (digits only).', true);
+    $('guild').focus();
+    return;
+  }
+  const gname = $('guild_name').value.trim() || 'ELITE X';
+  const namePrefix = $('name_prefix').value.trim();
+  const customBio = $('custom_bio').value.replace(/\r\n/g, '\n').trim();
+  if(namePrefix && !/^[A-Za-z0-9_]{1,8}$/.test(namePrefix)){
+    setMsg('Custom Name Prefix: letters, numbers or _ only (max 8 chars).', true);
+    $('name_prefix').focus();
+    return;
+  }
+  if(customBio.length > 50){
+    setMsg('Custom Bio must be 50 characters or fewer.', true);
+    $('custom_bio').focus();
+    return;
+  }
+  const btn = $('submit');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span> Launching…';
+  setMsg('Sending configuration to backend…', false);
+  try{
+    const r = await fetch('/api/setup-config', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        launch_mode: document.querySelector('[name=launch_mode]:checked').value,
+        region: $('region').value,
+        guild_id: guild,
+        guild_name: gname,
+        name_prefix: namePrefix,
+        custom_bio: customBio
+      })
+    });
+    const d = await r.json();
+    if(!r.ok) throw Error(d.error || 'Request failed');
+    submitted = true;
+    setMsg(d.message || 'Queued.', false);
+    showToast(`Queued: ${gname} (${guild})`);
+    $('state').textContent = 'RUNNING';
+    $('state').className = 'tag live';
+    loadGuilds();
+  }catch(err){
+    setMsg(err.message || 'Submission failed.', true);
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'Start Workflow ↗';
+  }
+});
+
+$('copy_logs').onclick = async () => {
+  const txt = $('logs').innerText.trim();
+  if(!txt){ showToast('No logs to copy'); return; }
+  try{
+    await navigator.clipboard.writeText(txt);
+    showToast('Logs copied to clipboard');
+  }catch{
+    showToast('Copy unavailable in this browser');
+  }
+};
+
+$('clear').onclick = () => {
+  $('logs').innerHTML = '';
+  totalLines = 0;
+  $('count').textContent = '0 lines';
+  setKpi('kpi_lines', 'l', 0);
+};
+
+async function poll(){
+  try{
+    const r = await fetch('/api/terminal-logs?after=' + cursor, {cache:'no-store'});
+    if(!r.ok) throw Error();
+    const d = await r.json();
+    $('conn').textContent = 'Connected';
+    $('conn_pill').className = 'pill ok';
+    const st = $('state');
+    st.textContent = submitted ? 'RUNNING' : 'CONNECTED';
+    st.className = 'tag live';
+
+    if(d.lines && d.lines.length){
+      const box = $('logs');
+      if(totalLines === 0) box.innerHTML = '';
+      const animateFresh = d.lines.length <= 20;
+      const frag = document.createDocumentFragment();
+      for(const x of d.lines){
+        const row = document.createElement('div');
+        row.className = 'line ' + cls(x.message) + (animateFresh ? ' fresh' : '');
+        const tm = document.createElement('span');
+        tm.className = 'time';
+        tm.textContent = '[' + x.time + ']';
+        const tx = document.createElement('span');
+        tx.className = 'txt';
+        tx.textContent = x.message;
+        row.append(tm, tx);
+        frag.appendChild(row);
+        totalLines++;
+      }
+      if(autoScroll) isProgrammaticScroll = true;
+      box.appendChild(frag);
+      while(box.childElementCount > MAX_DOM_LINES){
+        box.removeChild(box.firstElementChild);
+      }
+      cursor = d.next;
+      $('count').textContent = totalLines + ' lines';
+      setKpi('kpi_lines', 'l', totalLines);
+      if(autoScroll){
+        scrollToBottom();
+      }else{
+        $('jump_live').classList.add('show');
+      }
+    }else if(typeof d.next === 'number' && d.next < cursor){
+      cursor = d.next;
+    }
+  }catch{
+    $('conn').textContent = 'Disconnected';
+    $('conn_pill').className = 'pill off';
+    $('state').textContent = 'OFFLINE';
+    $('state').className = 'tag off';
+  }
+  setTimeout(poll, 850);
+}
+
+async function loadGuilds(){
+  try{
+    const r = await fetch('/api/guilds', {cache:'no-store'});
+    if(!r.ok) return;
+    const d = await r.json();
+    if(!d.ok) return;
+    const gs = d.guilds || [];
+    const activeCount = gs.filter(g => g.status === 'running' || g.status === 'preparing').length;
+    const liveBots = gs.reduce((sum, g) => sum + (Number(g.alive_bots) || 0), 0);
+    setKpi('kpi_guilds', 'g', activeCount);
+    setKpi('kpi_bots', 'b', liveBots);
+    $('guild_count').textContent = gs.length + ' guild' + (gs.length === 1 ? '' : 's');
+
+    const box = $('guilds_list');
+    if(!gs.length){
+      box.innerHTML = '<div class="guild-empty">No active guilds yet — submit Launch Configuration above to start.</div>';
+      return;
+    }
+    box.innerHTML = gs.map(g => {
+      const ratio = g.total_bots > 0 ? Math.min(1, Math.max(0, g.alive_bots / g.total_bots)) : 0;
+      return `
+      <div class="guild-row">
+        <div class="guild-info">
+          <div class="guild-top">
+            <span class="guild-name">${esc(g.guild_name)}</span>
+            <span class="guild-status ${esc(g.status)}"><i class="sdot"></i>${esc(g.status.toUpperCase())}</span>
+          </div>
+          <div class="guild-meta">ID: ${esc(g.guild_id)} · ${esc(g.region)} · ${g.alive_bots}/${g.total_bots} bots alive · ${g.batches.length} batch${g.batches.length===1?'':'es'}</div>
+          <div class="gbar"><div class="gbar-fill" style="transform:scaleX(${ratio.toFixed(3)})"></div></div>
+        </div>
+        <div class="guild-actions">
+          ${g.status !== 'stopped' ? `<button class="btn btn-danger" type="button" onclick="stopGuild('${esc(g.guild_id)}','${esc(g.guild_name)}')">Stop</button>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+  }catch{}
+}
+
+window.stopGuild = async function(id, name){
+  if(!confirm(`Stop all bots in guild "${name}" (${id})?`)) return;
+  try{
+    await fetch('/api/guild/stop', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({guild_id:id})
+    });
+    showToast(`Stopped: ${name}`);
+    loadGuilds();
+  }catch(e){
+    alert('Stop failed: ' + e.message);
+  }
+};
+
+$('stop_all').onclick = async () => {
+  if(!confirm('Stop ALL guilds and bots? This cannot be undone.')) return;
+  try{
+    const r = await fetch('/api/guild/stop_all', {method:'POST'});
+    const d = await r.json();
+    showToast(`Stopped ${d.stopped_guilds||0} guild(s) / ${d.stopped_bots||0} bot(s)`);
+    loadGuilds();
+  }catch(e){
+    alert('Stop-all failed: ' + e.message);
+  }
+};
+
+$('custom_bio').addEventListener('input', () => {
+  const len = $('custom_bio').value.replace(/\r\n/g, '\n').length;
+  const c = $('bio_cnt');
+  c.textContent = len + ' / 50';
+  c.className = 'char-cnt' + (len > 50 ? ' over' : len >= 42 ? ' warn' : '');
+});
+
+poll();
+loadGuilds();
+setInterval(loadGuilds, 3000);
+</script>
+</body>
+</html>

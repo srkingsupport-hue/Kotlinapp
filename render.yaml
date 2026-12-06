@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: zx24-br-rank
+    runtime: python
+    plan: starter
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 20000
+      - key: DATA_DIR
+        value: /var/data
+      - key: ADMIN_PASSWORD
+        value: ZX24
+    disk:
+      name: zx24-data
+      mountPath: /var/data
+      sizeGB: 1
