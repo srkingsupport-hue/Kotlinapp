@@ -1,0 +1,46 @@
+{
+  "format": "midx-cython-native-v1",
+  "abi": {
+    "bits": 64,
+    "machine": 183,
+    "python": [
+      3,
+      13
+    ],
+    "ext_suffix": ".cpython-313-aarch64-linux-android.so",
+    "soabi": "cpython-313-aarch64-linux-android",
+    "platform": "android",
+    "implementation": "cpython"
+  },
+  "modules": {
+    "MajorloginReqBuild_pb2.cpython-313-aarch64-linux-android.so": "3bac74b6393164d409db5870b7fa9a342c694d83dea7f94c1bf12212711eaef0",
+    "MajorloginResp_pb2.cpython-313-aarch64-linux-android.so": "1bbbb03c442415d616eb3db028cbd64cd4f0d8d60e1d989a9910d69603a2362d",
+    "PorTs_pb2.cpython-313-aarch64-linux-android.so": "ad6cfc222bf72c8919373e9dd9291e59cf6d5fc9032fe1395922fa0be9a057df",
+    "br_end_watch.cpython-313-aarch64-linux-android.so": "26a9fca7a12c1b0c7cb5cc8786e774016be1c11a957f34d52f5268a693707264",
+    "br_engine.cpython-313-aarch64-linux-android.so": "3bb18f00d28b6ef0e8a5531b7f47490d2e198eba4b288e980955e37d37b707a3",
+    "br_lifecycle.cpython-313-aarch64-linux-android.so": "6e53a8dbb0545c1ee33ee568993c54464a773bfc46f3f3853f3b641c9f6f9af2",
+    "br_lifecycle_config.cpython-313-aarch64-linux-android.so": "54b0fa4fdb8fdc27546d79511557e67863a3db62dcaf8086a8252597779284d0",
+    "br_match_deadline.cpython-313-aarch64-linux-android.so": "61389f2ef19e0a33b99780d0c311539ce15ee7715b8a1c3a4ba1b4eeb8a26a9f",
+    "br_rank_startup.cpython-313-aarch64-linux-android.so": "89b0dd784b8b750d24bd84a380d85fe4677466a9e1c5e0cc8df5eba286397733",
+    "br_worker_compiled.cpython-313-aarch64-linux-android.so": "c7a3454b3a17659c176f0f00375aa93a12c1f7e7a70885a78aa0b5fd26de5a77",
+    "brgoo_guild.cpython-313-aarch64-linux-android.so": "cce8d3a65203d40bfd0fb7d25873ec665a55d0da9b6fcb3d177f47a9f9e1747a",
+    "device_profiles.cpython-313-aarch64-linux-android.so": "188de8aeabc26e111ef0d8b0114dc56f8c8bb93bc8997a170799cc7aeba3dbb7",
+    "friend_request_api.cpython-313-aarch64-linux-android.so": "4ba9e5e5d0e0d84c7284b3bd18ebd7dc8aa7af8e238599f787daa4f37df6abb9",
+    "genn_guest.cpython-313-aarch64-linux-android.so": "936256cfc648b2e3b5e18cd1f69c0f8a01f7c97af793e179f0a4ed2a9c965b9a",
+    "google_dns.cpython-313-aarch64-linux-android.so": "174c63fa33560a2987c71e80aa985bacf0f66c5c81f79da5d891f706cb1369ff",
+    "guest_generator.cpython-313-aarch64-linux-android.so": "2a2bd6890dfa51a94b2809dff8226da5d4643703df353fb4ebd905565de9b578",
+    "hybrid_guest.cpython-313-aarch64-linux-android.so": "7d8fc770ef3128e60ed76a4c04a8f930153934078e0bdcd5f69b7a54109356c1",
+    "keep_compiled.cpython-313-aarch64-linux-android.so": "6b0e1a21dad29c15df999eb3b03dd29644b3f855e0fb775af62c7362d38561c2",
+    "major_login_profile.cpython-313-aarch64-linux-android.so": "0f624807b5b227cb7b26a5fe7f50c900d4e5e03b922cede93ad023579554f8b2",
+    "message_ids.cpython-313-aarch64-linux-android.so": "b29ca4a00a1188ea744f2cac21c5e7395d86015daf5d68762a16f3cb8b6fa8fc",
+    "midx_app.cpython-313-aarch64-linux-android.so": "a6812a9577c9590cabd30ce0776dfd6f2ca87fe5042915c4377d654ee53f1e4e",
+    "midx_guest.cpython-313-aarch64-linux-android.so": "0573c260093aac1692ae4af2e18b2d02831e379c37284137e5192913a009cce5",
+    "nggl_core.cpython-313-aarch64-linux-android.so": "ed62bfcf04b56299477ace61d9372ca5b937abbfb421405aa4c883e0c54cd768",
+    "other_guest.cpython-313-aarch64-linux-android.so": "d2c7f20be77609871b105f93d2100978cf0f78a62d912d9fcbeb1080f6b9a625",
+    "rank_config.cpython-313-aarch64-linux-android.so": "f26a7dd4e55269dc29c5ca4afd1451d62b8b44dd77b61eb933cc0d95b0c04390",
+    "region_routes.cpython-313-aarch64-linux-android.so": "99f39fac9cad7662f2a6aceb789deb77c43fd2a73e1e0c17ea97dae70fa2a0d3",
+    "reqClan_pb2.cpython-313-aarch64-linux-android.so": "46c5b11eb08897c4bd16ccc9bf31e57489a2dba6a550a6cf8c9c6972663f14d8",
+    "shared_accounts.cpython-313-aarch64-linux-android.so": "a477d5bc4fcf0f5e0c16edbd5bfe421ca6487947ff9d97a603c03cee8570ce21",
+    "token_cache_policy.cpython-313-aarch64-linux-android.so": "45d495dcdb2ff6b24fe5a182b4b40b6dc36dc4169cb49c565d062060974612ff"
+  }
+}
